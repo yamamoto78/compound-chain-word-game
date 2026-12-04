@@ -1,0 +1,194 @@
+/* Compound Chain — warm cream cards, orange ink, big legible type.
+   The whole game is one centred column, so every screen stays readable
+   when a screenshot is shrunk to ~768 px wide.
+   Revision after the first playtest: tightened the title panel's spacing so
+   the whole how-to-play panel, button and footer fit in an 800 px viewport. */
+:root {
+  --cream: #fff6e6;
+  --card: #fffdf8;
+  --ink: #2b2118;
+  --muted: #7a6a58;
+  --orange: #e8590c;
+  --orange-soft: #ffe8d6;
+  --green: #2b8a3e;
+  --red: #c92a2a;
+  --gold: #b7791f;
+  --line: #e8dcc8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+}
+#app { max-width: 880px; margin: 0 auto; padding: 20px 20px 40px; }
+.screen[hidden] { display: none; }
+
+/* Shared panel and buttons. */
+.panel {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 32px;
+  box-shadow: 0 4px 0 var(--line);
+}
+h1 { font-size: 46px; line-height: 1.05; margin: 0 0 4px; letter-spacing: -1px; }
+h1 .accent { color: var(--orange); }
+.tagline { font-size: 22px; color: var(--muted); margin: 0 0 14px; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 2px; color: var(--orange); margin: 16px 0 6px; }
+h2:first-child { margin-top: 0; }
+ol.howto { margin: 0; padding-left: 26px; font-size: 19px; }
+ol.howto li { margin: 5px 0; }
+ol.howto b { color: var(--orange); }
+.example {
+  background: var(--orange-soft);
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 8px 0 4px;
+  text-align: center;
+}
+.example .link { color: var(--orange); }
+.twist { font-size: 19px; margin: 10px 0 0; }
+.twist b { color: var(--orange); }
+.controls { font-size: 18px; color: var(--muted); margin: 8px 0 0; }
+.best-line { font-size: 18px; font-weight: 700; color: var(--gold); margin: 10px 0 0; }
+.big-button {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px 20px;
+  font: inherit;
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--orange);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #b23c00;
+}
+.big-button:active { transform: translateY(3px); box-shadow: 0 1px 0 #b23c00; }
+.hint-line { text-align: center; color: var(--muted); font-size: 16px; margin: 10px 0 0; }
+
+/* Play screen. */
+.hud {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.hud-box {
+  flex: 1;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+.hud-box.clock { color: var(--orange); }
+.hud-box.clock.low { color: var(--red); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+.link-panel { text-align: center; padding-top: 20px; padding-bottom: 20px; }
+.link-label { font-size: 15px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
+#link-word {
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  line-height: 1.1;
+  color: var(--orange);
+  margin: 2px 0;
+}
+#link-hint { font-size: 18px; color: var(--muted); }
+.trail-label { font-size: 15px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin: 18px 0 8px; }
+#chain-trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 46px;
+  align-content: flex-start;
+}
+.trail-empty { color: var(--muted); font-size: 18px; }
+.trail-chip {
+  background: var(--orange-soft);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.trail-chip b { color: var(--orange); }
+.trail-chip i { font-style: normal; color: var(--green); }
+.trail-arrow { color: var(--muted); }
+.guess-row { display: flex; gap: 12px; margin-top: 18px; }
+#guess-input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 16px;
+  border: 3px solid var(--orange);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+}
+#guess-input:focus { box-shadow: 0 0 0 4px var(--orange-soft); }
+#submit-button {
+  font: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--orange);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 26px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #b23c00;
+  white-space: nowrap;
+}
+#submit-button:active { transform: translateY(2px); box-shadow: 0 1px 0 #b23c00; }
+#feedback {
+  min-height: 30px;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 14px 0 0;
+  text-align: center;
+}
+#feedback[data-kind="good"] { color: var(--green); }
+#feedback[data-kind="bad"] { color: var(--red); }
+#feedback[data-kind="bonus"] { color: var(--gold); }
+#feedback[data-kind="info"] { color: var(--muted); }
+.rules-foot { text-align: center; color: var(--muted); font-size: 16px; margin: 16px 0 0; }
+
+/* End screen. */
+.end-panel { text-align: center; }
+.end-panel h1 { font-size: 48px; }
+#final-score { font-size: 96px; font-weight: 900; line-height: 1; color: var(--orange); margin: 8px 0 4px; }
+.final-label { font-size: 18px; color: var(--muted); }
+#end-best { font-size: 22px; font-weight: 800; color: var(--gold); min-height: 28px; margin: 8px 0 0; }
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+  text-align: left;
+}
+.stat {
+  background: var(--cream);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.stat .label { font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+.stat .value { font-size: 26px; font-weight: 800; word-break: break-word; }
